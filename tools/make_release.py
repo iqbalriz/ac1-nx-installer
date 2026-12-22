@@ -133,9 +133,14 @@ def main():
     # the native package's, trained on the shaders' GLSL: in ssasr-nx's app/out/renut_switch_release/sd/deko3d_glsl.bin
     # at byte 32, right after the header, its size at byte 12). Not copied to the SD card.
     ap.add_argument('--glsl-dict', default=None, help='release/deko3d_glsl.dict: the shaders\' zstd dictionary')
+    # ac1-nx-installer (2026-12-23): neither dictionary shipped: the page makes both from the player's own shaders
+    # (lib/zstd.js madeDict); --dksh-level is the variants' level then too
+    ap.add_argument('--made-dicts', action='store_true', help='the page makes its zstd dictionaries (nothing shipped)')
     a = ap.parse_args()
+    if a.made_dicts and (a.dksh_dict or a.glsl_dict):
+        ap.error('--made-dicts makes the dictionaries on the page: no --dksh-dict / --glsl-dict with it')
     if a.variant_bytes is None:  # the 1.0.1 cache's mean, raw or compressed (6.23x at zstd 19 against its dictionary)
-        a.variant_bytes = 2190 if a.dksh_dict else 13645
+        a.variant_bytes = 2190 if a.dksh_dict or a.made_dicts else 13645
     game_cfg = json.load(open(os.path.join(HERE, 'game.json'), encoding='utf-8'))
     image = open(a.image or os.path.join(a.port, 'out', 'renut_image.bin'), 'rb').read()
     dump = a.dump or os.path.join(a.port, 'out', 'renut_shader_dump')
@@ -147,6 +152,9 @@ def main():
     nro = open(a.nro, 'rb').read()
     shutil.copyfile(a.nro, os.path.join(REL, game_cfg['nro']))
     build['nro_sha256'] = sha256(nro)
+    if a.made_dicts:
+        build['made_dicts'] = True
+        build['dksh_level'] = a.dksh_level
     # 2026-11-18: the game's files, which the page checks the player's copy against (tools/game_files.py)
     from game_files import game_files
     build['game_files'] = game_files(a.game, game_cfg.get('skip', []))
@@ -173,6 +181,13 @@ def main():
 
     # the shaders: every container of the dump, in default.xex or in a record
     if game_cfg.get('shaders'):
+        # ac1-nx-installer (2026-12-23): the page runs renut_early_alpha.py without its self-check (lib/py.js): none of
+        # the native build's (24 trials a shader) may have failed
+        early = os.path.join(a.port, 'out', 'deko3d_shaders', 'renut_early_alpha.txt')
+        outcomes = [x.split()[1] for x in open(early, encoding='utf-8').read().splitlines() if x]
+        if not outcomes or 'differs' in outcomes:
+            sys.exit(f'{early}: {outcomes.count("differs")} of {len(outcomes)} shaders failed the self-check, '
+                     'which the page does not run')
         wanted = {}
         for n in sorted(os.listdir(dump)):
             if re.fullmatch(r'(vs|ps)_[0-9a-f]{16}\.bin', n):

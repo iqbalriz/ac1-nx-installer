@@ -7,6 +7,7 @@ import createXexpModule from './wasm/xexp.mjs';
 import { buildPackage } from './lib/install.js';
 import { CODECS } from './lib/lz4b.js';
 import { glslMaker, uamCompile, workerPool } from './lib/pool.js';
+import { listedShaders } from './lib/py.js';
 
 const quiet = () => ({ print: () => {}, printErr: () => {} });
 
@@ -120,6 +121,7 @@ self.onmessage = async ({ data }) => {
       loadBink: async () => (await import('./wasm/bink.mjs')).default(quiet()),
       loadXma: async () => (await import('./wasm/xma.mjs')).default(quiet()),
       // ssasr-nx-installer (2026-11-28): zstd for the shaders' package (lib/zstd.js, wasm/src/zstd)
+      listedShaders: await listedShaders(async (n) => (await fetch(new URL(`./py/${n}`, import.meta.url))).text()),
       loadZstd: async () => (await import('./wasm/zstd.mjs')).default(quiet()),
     };
     const report = await buildPackage({

@@ -21,6 +21,7 @@ import { updateFromPackage } from '../lib/update.js';
 import { glslMaker, uamCompile, workerPool } from '../lib/pool.js';
 import { CODECS } from '../lib/lz4b.js';
 import { encodeOpusFfmpeg } from './opus_node.mjs';
+import { listedShaders } from '../lib/py.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
@@ -89,6 +90,7 @@ const tools = {
   loadWmv3: async () => (await imp('wmv3.mjs'))(quiet()),
   loadBink: async () => (await imp('bink.mjs'))(quiet()),  // pgr3-nx-installer: unused here (Node has no H.265 encoder)
   loadXma: async () => (await imp('xma.mjs'))(quiet()),
+  listedShaders: await listedShaders(async (n) => fs.readFileSync(path.join(root, 'py', n), 'utf8')),
   loadZstd: async () => (await imp('zstd.mjs'))(quiet()),  // ssasr-nx-installer: the shaders' package (lib/zstd.js)
   ...(flag('opus') ? { encodeOpus: encodeOpusFfmpeg } : {}),
 };
