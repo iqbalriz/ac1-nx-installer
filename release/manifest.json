@@ -5,7 +5,7 @@
       "edition": "Xbox 360 disc",
       "xex_sha256": "6c1d69d58e5fc0feef6d5e48e45ea8b6b529b75e1ece996359b7a47616316fc3",
       "nro": "ac1-nx.nro",
-      "nro_sha256": "33d1f257d9b05c0098df8a5ad5da524a101dd557a41dca3fdd64675f7df42104",
+      "nro_sha256": "142e933d67ad17f04811acc34feecca658f1afb7458439fbd5df889c97f20eea",
       "made_dicts": true,
       "dksh_level": 19,
       "game_files": {
@@ -86785,38 +86785,41 @@
         ],
         "nro": []
       },
-      "variants_sha256": "921cece6f8f41b1d78450a18be7c5485af26de4694a566672f1b802a9291676d",
+      "variants_sha256": "bc030b2fdac3f7a7710fdc54e4d7eb3cb4a26e16809ac4d27b89f7640ec89c39",
       "coverage": [
         {
           "name": "95",
           "file": "variants.txt",
-          "min_score": 0.3607,
-          "sha256": "921cece6f8f41b1d78450a18be7c5485af26de4694a566672f1b802a9291676d",
-          "variants": 79301,
-          "total": 79301,
-          "card_bytes": 173669190
+          "min_score": 0.1925,
+          "sha256": "bc030b2fdac3f7a7710fdc54e4d7eb3cb4a26e16809ac4d27b89f7640ec89c39",
+          "variants": 123816,
+          "total": 123816,
+          "card_bytes": 355422849
         },
         {
-          "name": "97",
-          "file": "variants_97.txt",
-          "min_score": 0.2006,
-          "sha256": "2e95523af98ff3eab8d1372cf79ca904683ec8ffdc235ffdbba83fdea2d939ee",
-          "variants": 19112,
-          "total": 98413,
-          "card_bytes": 215524470
+          "name": "99",
+          "file": "variants_99.txt",
+          "min_score": 0.0395,
+          "sha256": "5bded42f47f74f9f7dbcfb6b44ac76a3fab89b633a2ee11c9c02675d62fad2f3",
+          "variants": 61037,
+          "total": 184853,
+          "card_bytes": 487182239,
+          "deko3d_shaders_sha256": "f97196d92582a2a65212cec165296bb1994526d8187ee52d5c333817833e7cf9"
         }
       ],
       "files": [
         {
           "path": "pipeline_list.bin",
-          "source": "pipeline_list.bin",
+          "source": "pipeline_list.bin.gz",
+          "gzip": true,
+          "unpacked_sha256": "22b557051a6153e5a77c97866ff7bb18dcd7f148cd969ae56b844e657a1a51e0",
           "with_cache": true,
-          "sha256": "615afaf2b1942206a509155381e825593aa2a07cc0045cb4c32065ae936e22f6"
+          "sha256": "f60b4c689a2f3f8db7a0c0f30576075f08e6b778e5be7621d773ab2c48d1c390"
         }
       ],
-      "deko3d_glsl_sha256": "05a25b7328d946cebe36e6ea55656d272c375a0bd6190d432c9086de4fd82077",
-      "deko3d_shaders_sha256": "0a24a24b9f6996faf14d6b9ac074a7348163214d308c2fe3dde8168fc8e31472"
+      "deko3d_glsl_sha256": "21e823f32a61caa836a0f0ca14aa86ea137ec3ecab8c9b4c03fc2ff9accd4483",
+      "deko3d_shaders_sha256": "42f4e29d4ac09a167be00b3298a39bf0e34f23df21de9e5a8843ca3a19c63708"
     }
   ],
-  "shader_common_sha256": "90bc9dbd599af78835e4d493e3810c94e4fba9e77bad76a71371ac065b9ddbe7"
+  "shader_common_sha256": "280e1cec11b03dc96a24fff6fa03dbbe1150d22aebe949b4b628e1b314a21712"
 }
