@@ -18,13 +18,16 @@ nothing uploaded, the page writes `switch/ac1-nx/` with:
 
   | Level | Variants | On the SD card |
   | --- | --- | --- |
-  | **95 %** (the default) | 121,313 | about 311 MB |
+  | **95 %** (the default) | 121,313 | about 338 MB |
   | **99 %** | 181,390 | about 464 MB |
 
   The levels are the variants met in the console tests and the ones the predictor expects from them (the port's
   `tools/deko3d_variant_cache.py`). The percentages are of what was played there, not of the whole game: a place nobody
   tested can still compile a shader the first time it is seen. Checked on three play sessions made after the list (almost
   three hours, new places among them): the 95 % level held about 97 % of the variants they drew with, the 99 % level over 99 %.
+
+  Making them is most of the page's work: on a laptop with 12 threads, 80 minutes in the browser at the 95 % level (the
+  download starts after that) and 92 minutes at the 99 % level in Node at low priority.
 - **The game's files as they are**: the `.forge` archives are already compressed (LZX), and so is their sound (XMA). The
   game has no PCM sound, so there is no Opus step.
 - **The movies as H.265** (an option, on by default): the 4 Bink movies with pictures (317 MB) re-encoded to about a

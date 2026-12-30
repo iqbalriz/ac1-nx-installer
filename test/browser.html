@@ -56,9 +56,23 @@ const flush = () => {
   const offset = written;
   written += bufferedBytes;
   buffered = []; bufferedBytes = 0;
+  // ac1-nx-installer (2026-12-30): one connection to the test server timed out 3 GB into a 7 GB zip (net::
+  // ERR_CONNECTION_TIMED_OUT, the server fine before and after), which lost an 80-minute run: a write names its own
+  // offset, so it can simply be sent again.
   writes = writes.then(async () => {
-    const r = await fetch(`/_test_write?offset=${offset}`, { method: 'POST', body });
-    if (!r.ok) throw new Error(`write at ${offset}: HTTP ${r.status}`);
+    for (let tries = 1; ; ++tries) {
+      let r;
+      try {
+        r = await fetch(`/_test_write?offset=${offset}`, { method: 'POST', body });
+      } catch (e) {
+        if (tries === 5) throw e;
+        log(`write at ${offset}: ${e.message}, sent again`);
+        await new Promise((resolve) => setTimeout(resolve, 1000 * tries));
+        continue;
+      }
+      if (!r.ok) throw new Error(`write at ${offset}: HTTP ${r.status}`);
+      return;
+    }
   });
   writes.catch((e) => { log(`write failed: ${e.message}`, 'bad'); finished(false); });
   return writes;
