@@ -1,5 +1,6 @@
 // renut_nx_ultimate_installer: the page's whole build (lib/install.js) in Node, on a game folder, into a zip:
 //   node test/full_node.mjs <game folder> <out.zip> [--dlc=<folder>] [--no-compile] [--threads=N] [--glsl-threads=N]
+// (--memo=<folder>: what the shader workers make is kept there for the next install, test/memo.mjs)
 //        [--native-glsl=<the port's glsl_opt folder>] [--reference] [--update=<the title update's package or folder>]
 //        [--opus] [--no-audio] [--no-movies] [--coverage=NAME (a manifest coverage level; default the first)]
 // --keep-unused (ilomilo-nx, 2026-11-26): keep game.json's "leave_out" files (the page's box unticked; left out by default).
@@ -32,6 +33,8 @@ if (!gameDir || !outZip) {
   console.error('usage: node test/full_node.mjs <game folder> <out.zip> [--dlc=<folder>] [--no-compile] [--native-glsl=<folder>] [--reference]');
   process.exit(2);
 }
+// ac1-nx-installer (2026-12-30): --memo=<folder> keeps what the shader workers make for the next install (test/memo.mjs)
+if (opt('memo', '')) process.env.RENUT_MEMO = path.resolve(opt('memo', ''));
 const T0 = performance.now();
 const stamp = () => `[${((performance.now() - T0) / 1000).toFixed(0).padStart(4)} s]`;
 let shown = 0;

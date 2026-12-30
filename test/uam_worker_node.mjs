@@ -6,12 +6,14 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadUam } from '../lib/uam.js';
 import { zstdPacker } from '../lib/zstd.js';
+import { openMemo } from './memo.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const quiet = () => ({ print: () => {}, printErr: () => {} });
 const { default: createUamModule } = await import(pathToFileURL(path.join(root, 'wasm', 'uam.mjs')).href);
 const uam = await loadUam(createUamModule, quiet());
 let packer = null;
+const memo = openMemo(root, 'uam', ['wasm/uam.mjs', 'wasm/uam.wasm', 'lib/uam.js']);  // full_node.mjs --memo
 parentPort.on('message', async ({ id, stage, text, pack }) => {
   if (pack) {
     try {
@@ -23,12 +25,17 @@ parentPort.on('message', async ({ id, stage, text, pack }) => {
     }
     return;
   }
-  const r = uam.compile(stage, text);
-  if (r.error !== undefined) {
-    parentPort.postMessage({ id, error: r.error });
-    return;
+  const key = memo?.key(stage, text);
+  let dksh = memo?.get(key);
+  if (!dksh) {
+    const r = uam.compile(stage, text);
+    if (r.error !== undefined) {
+      parentPort.postMessage({ id, error: r.error });
+      return;
+    }
+    dksh = r.dksh;
+    memo?.put(key, dksh);
   }
-  let dksh = r.dksh;
   if (packer) {
     const frame = packer.compress(dksh);
     if (frame.length < dksh.length) dksh = frame;

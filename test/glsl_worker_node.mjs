@@ -5,6 +5,7 @@ import path from 'node:path';
 import { parentPort } from 'node:worker_threads';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { glslJob } from '../lib/glsl_job.js';
+import { openMemo } from './memo.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const imp = async (f) => (await import(pathToFileURL(path.join(root, 'wasm', f)).href)).default;
@@ -16,8 +17,13 @@ const handle = await glslJob({
   pyodideIndex: path.join(root, 'vendor', 'pyodide') + path.sep,
   readPy: async (n) => fs.readFileSync(path.join(root, 'py', n), 'utf8'),
 });
+const memo = openMemo(root, 'glsl', ['wasm/dxc_web.mjs', 'wasm/dxc_web.wasm', 'wasm/spirv_cross.mjs', 'wasm/spirv_cross.wasm',
+                                     'py', 'lib/glsl_job.js', 'lib/chain.js', 'lib/py.js']);  // full_node.mjs --memo
 parentPort.on('message', (data) => {
-  const reply = handle(data);
+  const key = memo?.key(data.name, data.hlsl);
+  const kept = memo?.get(key);
+  const reply = kept ? { id: data.id, glsl: kept } : handle(data);
+  if (memo && !kept && reply.glsl) memo.put(key, reply.glsl);
   parentPort.postMessage(reply, reply.glsl ? [reply.glsl.buffer] : []);
 });
 parentPort.postMessage({ ready: true });
