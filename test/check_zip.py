@@ -219,7 +219,7 @@ def main():
             raise SystemExit(f'FAIL: {bad} has a wrong CRC')
         names = set(i.filename for i in z.infolist())
         print(f'{len(names)} entries, all CRCs right')
-        release = {root + cfg['nro']: build['nro_sha256'], **{root + f['path']: f['sha256'] for f in build['files']
+        release = {root + cfg['nro']: build['nro_sha256'], **{root + f['path']: f.get('unpacked_sha256', f['sha256']) for f in build['files']
                                                               if not f.get('with_cache') or root + f['path'] in names}}
         for name, want in release.items():
             if entry_sha(z, name) != want:

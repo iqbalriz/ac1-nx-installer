@@ -31,6 +31,7 @@ Then run test/full_node.mjs on the game with --reference: it makes the shader fi
 SHA-256 into the build's entry, so the page can say whether the player's are the release's.
 """
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -256,8 +257,16 @@ def main():
         build['variants_sha256'] = sha256(open(variants, 'rb').read())
         if coverage:
             build['coverage'] = coverage
-        shutil.copyfile(a.pipeline_list, os.path.join(REL, 'pipeline_list.bin'))
-        files.append({'path': 'pipeline_list.bin', 'source': 'pipeline_list.bin', 'with_cache': True})
+        # ac1-nx-installer (2026-12-30): gzip in the release, unpacked by the page (lib/install.js): Assassin's Creed's list is 128 MB,
+        # over GitHub's 100 MB a file, and compresses to 2 MB. No time and no name in the gzip: the same list, the same bytes.
+        for old in ('pipeline_list.bin', 'pipeline_list.bin.gz'):
+            if os.path.exists(os.path.join(REL, old)):
+                os.remove(os.path.join(REL, old))
+        raw_list = open(a.pipeline_list, 'rb').read()
+        with open(os.path.join(REL, 'pipeline_list.bin.gz'), 'wb') as f:
+            f.write(gzip.compress(raw_list, 9, mtime=0))
+        files.append({'path': 'pipeline_list.bin', 'source': 'pipeline_list.bin.gz', 'gzip': True, 'unpacked_sha256': sha256(raw_list),
+                      'with_cache': True})
     for spec in a.file:
         # <src>[:<name>]: the name after the last ':', unless that ':' is a Windows drive's (blur-nx, 2026-11-18)
         src, sep, name = spec.rpartition(':')

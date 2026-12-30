@@ -12,15 +12,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadUam } from '../lib/uam.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const [dir, exe] = process.argv.slice(2);
+const part = (process.argv.find((a) => a.startsWith('--part=')) || '--part=0/1').slice(7).split('/').map(Number);  // 2026-12-30: I/N, for N runs at once
+const [dir, exe] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 if (!dir || !exe) {
-  console.error('usage: node test/uam_native_node.mjs <port>/out/deko3d_shaders <uam.exe>');
+  console.error('usage: node test/uam_native_node.mjs <port>/out/deko3d_shaders <uam.exe> [--part=I/N]');
   process.exit(2);
 }
 const { default: create } = await import(pathToFileURL(path.join(root, 'wasm', 'uam.mjs')).href);
 const uam = await loadUam(create, { print: () => {}, printErr: () => {} });
 let same = 0, differ = 0, failed = 0, missing = 0;
-const names = fs.readdirSync(path.join(dir, 'glsl_opt')).filter((n) => n.endsWith('.glsl')).sort();
+const names = fs.readdirSync(path.join(dir, 'glsl_opt')).filter((n) => n.endsWith('.glsl')).sort().filter((_, i) => i % part[1] === part[0]);
 for (const n of names) {
   const src = path.join(dir, 'glsl_opt', n);
   const ref = path.join(os.tmpdir(), `uam_native_${process.pid}.dksh`);
