@@ -3,6 +3,7 @@
   "package": "ac1-nx",
   "nro": "ac1-nx.nro",
   "shaders": true,
+  "lsfg": true,
   "asis": [
     "default\\.xex",
     ".*\\.forge",

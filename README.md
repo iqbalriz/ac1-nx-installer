@@ -14,7 +14,17 @@ nothing uploaded, the page writes `switch/ac1-nx/` with:
 - **17,319 shaders**: 92 in `default.xex` and 17,227 in the game's `.forge` archives (one record coding this fork adds,
   `forge`: the archive's LZX runs decoded by `lib/forge.js`; the port's `tools/ac1_shader_records.py` writes the records).
 - **The shader variants compiled for the Switch** from the pipeline list in `release/` (the console prebuilds those
-  pipelines).
+  pipelines), at the level the player chooses:
+
+  | Level | Variants | On the SD card |
+  | --- | --- | --- |
+  | **95 %** (the default) | 121,313 | about 311 MB |
+  | **99 %** | 181,390 | about 464 MB |
+
+  The levels are the variants met in the console tests and the ones the predictor expects from them (the port's
+  `tools/deko3d_variant_cache.py`). The percentages are of what was played there, not of the whole game: a place nobody
+  tested can still compile a shader the first time it is seen. Checked on three play sessions made after the list (almost
+  three hours, new places among them): the 95 % level held about 97 % of the variants they drew with, the 99 % level over 99 %.
 - **The game's files as they are**: the `.forge` archives are already compressed (LZX), and so is their sound (XMA). The
   game has no PCM sound, so there is no Opus step.
 - **The movies as H.265** (an option, on by default): the 4 Bink movies with pictures (317 MB) re-encoded to about a
@@ -22,10 +32,16 @@ nothing uploaded, the page writes `switch/ac1-nx/` with:
   Needs the browser's H.265 encoder; without it the original movies are kept and the game decodes them on the CPU, as on
   the Xbox 360.
 
+- **LSFG's shaders** (optional): made on the page from the player's own `Lossless.dll` (Lossless Scaling), 52 files for
+  `config/lsfg/Cache/Deko3D/`. The DLL stays on the player's computer and is not in the zip; neither it nor anything made
+  from it is in this repository.
+
 What this fork changed from the template: `game.json`; `lib/forge.js` and the `forge` record coding in `lib/sources.js`
 (checked by `test/forge_node.mjs` and `test/records_node.mjs`); the Bink movies' re-encode from spongebob-nx-installer
 (pgr4-nx-installer's and blur-nx-installer's); `py/` from the port (`tools/sync_from_base.py`), `wasm/renut_hlsl` and
-`wasm/uam` rebuilt from it.
+`wasm/uam` rebuilt from it (`test/uam_native_node.mjs`: the page's uam gives the port's uam DKSH byte for byte on all
+17,319 shaders); the pipeline list as gzip (`release/pipeline_list.bin.gz`, unpacked and checked by the page: 128 MB is over
+GitHub's limit for one file); `tools/replace_nro.py` (another NRO into a made release).
 
 Making a release, testing locally and how the page works: see
 [renut_nx_ultimate_installer](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_installer)'s README.
