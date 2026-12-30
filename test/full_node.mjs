@@ -172,6 +172,9 @@ if (flag('reference')) {
   // ssasr-nx-installer (2026-12-02): --coverage=NAME's cache is that level's reference (the first level's is the build's)
   if (report.cacheSha256 && report.coverageLevel) build.coverage[report.coverageLevel].deko3d_shaders_sha256 = report.cacheSha256;
   else if (report.cacheSha256) build.deko3d_shaders_sha256 = report.cacheSha256;
+  // ac1-nx-installer (2026-12-30): the room the page names for the level is the cache's real size (the 95 % level's variants
+  // are 2,922 bytes each, the further ones 2,200: one mean for both was wrong by a tenth)
+  if (report.cacheBytes && build.coverage) build.coverage[report.coverageLevel || 0].card_bytes = report.cacheBytes;
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
   console.log(`release/manifest.json: the reference shader files of ${build.edition} written`);
 }

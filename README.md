@@ -30,8 +30,8 @@ nothing uploaded, the page writes `switch/ac1-nx/` with:
   download starts after that) and 92 minutes at the 99 % level in Node at low priority.
 - **The game's files as they are**: the `.forge` archives are already compressed (LZX), and so is their sound (XMA). The
   game has no PCM sound, so there is no Opus step.
-- **The movies as H.265** (an option, on by default): the 4 Bink movies with pictures (317 MB) re-encoded to about a
-  quarter, ZXC-packed, which the Switch's video hardware plays through the port's Bink hook (pgr4-nx's, from blur-nx).
+- **The movies as H.265** (an option, on by default): the 4 Bink movies with pictures re-encoded, 302 MB to
+  130 MB, ZXC-packed, which the Switch's video hardware plays through the port's Bink hook (pgr4-nx's, from blur-nx).
   Needs the browser's H.265 encoder; without it the original movies are kept and the game decodes them on the CPU, as on
   the Xbox 360.
 

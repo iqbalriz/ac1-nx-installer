@@ -316,6 +316,16 @@ def main():
                         print(f'{entry}.lz4b: re-encoded ({z.getinfo(entry + ".lz4b").file_size / size_o * 100:.1f} %), '
                               'not compared')
                         continue
+                # ac1-nx-installer (2026-12-30): a Bink movie the page re-encoded is NAME.bik.hevc.lz4b (lib/biks.js); its
+                # pictures are checked by the port's tools/bik_hevc_pack.py --check on the unpacked file
+                if movies and fits([movies], rel) and entry + '.hevc.lz4b' in names:
+                    if entry in names or entry + '.lz4b' in names:
+                        raise SystemExit(f'FAIL: {rel} is in the zip both re-encoded and as it is')
+                    packed = z.getinfo(entry + '.hevc.lz4b').file_size
+                    reencoded['hevc'][0] += size_o
+                    reencoded['hevc'][1] += packed
+                    print(f'{entry}.hevc.lz4b: re-encoded ({packed / size_o * 100:.1f} %), not compared')
+                    continue
                 codec = codec_for(cfg, rel, size_o)
                 if codec:
                     if entry in names:

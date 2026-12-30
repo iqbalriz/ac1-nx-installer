@@ -37,6 +37,6 @@
     "game": "Your Xbox 360 disc of Assassin's Creed as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code>, the <code>Data360*.forge</code> archives and <code>Videos/</code>).",
     "settings": "The game writes its settings file, <code>ac1.toml</code>, beside the NRO at its first start.",
     "footer": "Assassin's Creed is a trademark of Ubisoft Entertainment. Not affiliated with or endorsed by Ubisoft, Microsoft or Nintendo.",
-    "movies": "Re-encode the 4 movies (the logo and the intro, each for 60 and 50 Hz) to H.265 (recommended: 317 MB become about a quarter, and the Switch's video hardware plays them). Needs a browser with an H.265 encoder (Chrome or Edge on a recent graphics card); without one, or unticked, the original Bink movies are kept (the game decodes them on the CPU, as on the Xbox 360). The game's sound is XMA, already compressed: it is kept as it is."
+    "movies": "Re-encode the 4 movies (the logo and the intro, each for 60 and 50 Hz) to H.265 (recommended: 302 MB become about 130 MB, and the Switch's video hardware plays them). Needs a browser with an H.265 encoder (Chrome or Edge on a recent graphics card); without one, or unticked, the original Bink movies are kept (the game decodes them on the CPU, as on the Xbox 360). The game's sound is XMA, already compressed: it is kept as it is."
   }
 }
